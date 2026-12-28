@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My first CI/CD project</title>
+<meta name="description" content="A small Express server that tests and deploys itself on every push.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23cdbdf0'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #edf3fb;
+    --ink: #35325a;
+    --soft: #5f5c82;
+    --lilac: #d6c8f5;
+    --peach: #ffd3c2;
+    --butter: #fdeeb5;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: clamp(2.25rem, 6vh, 3.75rem);
+    padding: 2rem 1.25rem;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    text-align: center;
+  }
+  .steps { display: flex; padding: 0; list-style: none; isolation: isolate; }
+  .steps li {
+    width: clamp(7rem, 32vw, 13rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: clamp(1rem, 3.4vw, 1.25rem);
+    font-weight: 500;
+    mix-blend-mode: multiply;
+    animation: settle .9s cubic-bezier(.2, .8, .2, 1) backwards;
+  }
+  .steps li + li { margin-left: clamp(-2.5rem, -6vw, -1.25rem); }
+  .steps li:nth-child(1) { background: var(--lilac); --from: 40%; }
+  .steps li:nth-child(2) { background: var(--peach); --from: 0%; }
+  .steps li:nth-child(3) { background: var(--butter); --from: -40%; }
+  @keyframes settle { from { opacity: 0; transform: translateX(var(--from)) scale(.92); } }
+
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(2.1rem, 6.5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  h1 span { white-space: nowrap; }
+  .intro {
+    max-width: 36ch;
+    margin: 1.1rem auto 0;
+    color: var(--soft);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .text { display: grid; justify-items: center; }
+  .status { min-height: 1.5em; color: var(--soft); }
+  .status::before {
+    content: "";
+    display: inline-block;
+    width: .65em;
+    height: .65em;
+    margin-right: .55em;
+    border-radius: 50%;
+    background: #c3c6d8;
+  }
+  .status[data-state="up"]::before { background: #5dbb90; }
+  .status[data-state="down"]::before { background: #e58a74; }
+  @media (prefers-reduced-motion: reduce) { .steps li { animation: none; } }
+</style>
+</head>
+<body>
+  <ol class="steps" aria-label="How this site ships">
+    <li>Push</li>
+    <li>Test</li>
+    <li>Deploy</li>
+  </ol>
+  <main class="text">
+    <h1>My first <span>CI/CD</span> project</h1>
+    <p class="intro">A small Express server that tests and deploys itself on every push.</p>
+  </main>
+  <p class="status" id="status" role="status">Checking the server</p>
+  <script>
+    const el = document.getElementById('status');
+    const get = async (path) => {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    };
+    Promise.all([get('health'), get('api')])
+      .then(([, { version }]) => {
+        el.dataset.state = 'up';
+        el.textContent = `Server is running, ${version}`;
+      })
+      .catch(() => {
+        el.dataset.state = 'down';
+        el.textContent = 'Server is not responding';
+      });
+  </script>
+</body>
+</html>
