@@ -4,7 +4,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.json({ message: 'Hello from my backend', version: 'v1' });
+  res.json({ message: 'Hello from my first CI / CD project', version: 'v2' });
 });
 
 app.get('/health', (req, res) => {
