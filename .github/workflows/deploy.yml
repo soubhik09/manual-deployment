@@ -38,4 +38,4 @@ jobs:
           printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh "$VM_USER@$VM_HOST" 'bash ~/my-backend/deploy.sh'
+          ssh "$VM_USER@$VM_HOST" 'bash ~/manual-deployment/deploy.sh'
